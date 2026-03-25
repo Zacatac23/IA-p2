@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maze Solver — Search & Heuristics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Maze <span>Solver</span></h1>
+  <span class="badge">Proyecto #2</span>
+  <span class="badge">BFS · DFS · Greedy · A*</span>
+  <div id="mazeInfo" class="maze-info"></div>
+</header>
+
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- Upload -->
+    <div class="sidebar-section">
+      <h3>Laberinto</h3>
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" accept=".txt">
+        <div class="icon">📂</div>
+        <strong id="fileName">Cargar archivo .txt</strong>
+        <p>arrastra o haz clic</p>
+      </div>
+    </div>
+
+    <!-- Algorithm -->
+    <div class="sidebar-section">
+      <h3>Algoritmo</h3>
+      <div class="algo-grid">
+        <button class="algo-btn active-bfs active" data-algo="bfs" id="btn-bfs">BFS</button>
+        <button class="algo-btn" data-algo="dfs" id="btn-dfs">DFS</button>
+        <button class="algo-btn" data-algo="greedy" id="btn-greedy">Greedy</button>
+        <button class="algo-btn" data-algo="astar" id="btn-astar">A*</button>
+      </div>
+    </div>
+
+    <!-- Heuristic -->
+    <div class="sidebar-section">
+      <h3>Heurística (Greedy / A*)</h3>
+      <select class="heuristic-select" id="heuristicSelect">
+        <option value="manhattan">Manhattan</option>
+        <option value="euclidean">Euclidiana</option>
+      </select>
+    </div>
+
+    <!-- Speed -->
+    <div class="sidebar-section">
+      <h3>Velocidad de visualización</h3>
+      <div class="speed-row">
+        <span>Lento</span>
+        <input type="range" id="speedRange" min="0" max="5" step="1" value="3">
+        <span>Rápido</span>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="skipAnim"> Saltar animación (instantáneo)
+      </label>
+    </div>
+
+    <!-- Controls -->
+    <div class="sidebar-section">
+      <button class="run-btn" id="runBtn" disabled>▶ Ejecutar</button>
+      <button class="stop-btn" id="stopBtn">■ Detener</button>
+      <button class="run-all-btn" id="runAllBtn" disabled>⚡ Ejecutar todos los algoritmos</button>
+      <button class="random-btn" id="randomBtn" disabled>⚄ Punto de inicio aleatorio</button>
+    </div>
+
+    <!-- Status -->
+    <div class="sidebar-section">
+      <div class="status-bar">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="statusText">Cargue un laberinto para comenzar</span>
+      </div>
+    </div>
+
+    <!-- Metrics -->
+    <div class="sidebar-section">
+      <h3>Métricas actuales</h3>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Nodos visitados</div>
+          <div class="metric-value" id="metVisited">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Largo del camino</div>
+          <div class="metric-value" id="metPath">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Tiempo (ms)</div>
+          <div class="metric-value" id="metTime">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Branching Factor</div>
+          <div class="metric-value" id="metBF">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results comparison -->
+    <div class="sidebar-section">
+      <h3>Comparación de resultados</h3>
+      <table class="results-table" id="resultsTable">
+        <thead>
+          <tr>
+            <th>Algo</th>
+            <th>Nodos</th>
+            <th>Camino</th>
+            <th>ms</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody">
+          <tr><td colspan="4" style="color:var(--muted);font-size:0.6rem">Sin resultados aún</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- /sidebar -->
+
+  <!-- CANVAS AREA -->
+  <div class="canvas-area">
+    <div class="canvas-toolbar">
+      <div class="tab-row">
+        <div class="tab active" data-tab="maze" id="tab-maze">Laberinto</div>
+      </div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#1a1a2e"></div> Pared</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#0a0a0f"></div> Camino</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#1e3a5f"></div> Visitado</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#00ff9d"></div> Solución</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#ff6b35"></div> Inicio</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#f59e0b"></div> Meta</div>
+      <div class="zoom-controls">
+        <button class="zoom-btn" id="zoomOut">−</button>
+        <div class="zoom-level" id="zoomLevel">100%</div>
+        <button class="zoom-btn" id="zoomIn">+</button>
+        <button class="zoom-btn" id="zoomFit" title="Ajustar">⊡</button>
+      </div>
+    </div>
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="mazeCanvas"></canvas>
+    </div>
+  </div><!-- /canvas-area -->
+
+</div><!-- /main -->
+
+<div class="notif" id="notif"></div>
+
+<script src="main.js"></script>
+</body>
+</html>
